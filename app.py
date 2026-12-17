@@ -432,10 +432,10 @@ def analisis(model, persen, biaya, riil, nominal, margin, tenor):
       {_kartu(euro(min(tutup, 0)), "posisi kas terendah, yaitu modal yang harus disiapkan", "#F87171")}
       {_kartu(angka(vol * 100, 0) + " poin" if np.isfinite(vol) else "–", "volatilitas: simpangan baku ROI bulanan (poin persen)", "#7C3AED")}
     </div>'''
-    saran = (f"💡 **Rekomendasi:** dengan asumsi ini, hubungi **{rekom}%** nasabah berskor tertinggi. "
+    saran = (f"**Rekomendasi:** dengan asumsi ini, hubungi **{rekom}%** nasabah berskor tertinggi. "
              f"Persentase dipilih dari data latih, lalu hasilnya dihitung pada {angka(N_UJI)} nasabah data uji.")
     if hitung_keuangan(d, ke_k(rekom), biaya, nilai, riil)["laba"] <= 0:
-        saran = "⚠️ **Dengan asumsi ini kampanye tidak menghasilkan laba**, bahkan pada persentase terbaik. Tinjau biaya atau margin."
+        saran = "**Dengan asumsi ini kampanye tidak menghasilkan laba**, bahkan pada persentase terbaik. Tinjau biaya atau margin."
     return (kpi, saran, tabel_skenario(model, persen, rekom, biaya, nilai, riil),
             fig_gains(model, persen), fig_laba(model, persen, rekom, biaya, nilai, riil),
             kpi_kas, fig_arus_kas(t), fig_roi_bulanan(g),
@@ -665,7 +665,7 @@ def prediksi_banyak(file, model_pilihan, ambang):
 
     n = len(out); n_t = int((out["kategori_prospek"] == "Prospek Tinggi").sum())
     n_h = int((out["keputusan"] == "Hubungi").sum()); n_c = sum(bool(x) for x in catatan)
-    info = (f'<div class="callout"><b>⚠️ {angka(n_c)} baris memiliki data kosong atau tidak dikenali.</b> '
+    info = (f'<div class="callout"><b>{angka(n_c)} baris memiliki data kosong atau tidak dikenali.</b> '
             'Nilainya diganti median, modus, atau <code>unknown</code> agar tetap bisa diprediksi. '
             'Rinciannya ada di kolom <code>catatan_data</code>, jadi periksa dulu sebelum skornya dipakai.</div>') if n_c else ""
     ringkas = f'''
@@ -749,7 +749,7 @@ def kartu_ketahanan():
              ("Latih masa lalu, uji masa berikutnya", AUC_WAKTU,
               f"Lebih rendah karena kondisi kampanye berubah: {persen_id(RATE_AWAL)} berlangganan di periode awal, {persen_id(RATE_AKHIR)} di periode akhir.")]
     isi = "".join(f"<tr><td>{a}</td><td><b>{angka(b, 3)}</b></td><td>{c}</td></tr>" for a, b, c in baris)
-    return f'''<div class="callout"><b>⚠️ Seberapa tahan model ini?</b> (ROC-AUC Random Forest)
+    return f'''<div class="callout"><b>Seberapa tahan model ini?</b> (ROC-AUC Random Forest)
       <table class="uji"><tr><th>Pengujian</th><th>AUC</th><th>Arti</th></tr>{isi}</table>
       Kesimpulan: model perlu dilatih ulang secara berkala bila dipakai pada kampanye nyata.</div>'''
 
@@ -881,7 +881,7 @@ def kartu_temuan_korelasi():
     if usia is not None:
         butir.append(f"<b>Usia</b> korelasinya hanya {angka(usia['Koefisien'], 3)} tetapi importance-nya {angka(usia['Importance'], 3)}. Hubungannya "
                      "tidak lurus: usia muda dan 60+ sama-sama lebih sering berlangganan, dan pola seperti ini tidak tertangkap korelasi linear.")
-    return '<div class="callout"><b>💡 Temuan utama</b><ul style="margin:6px 0 0;padding-left:18px">' + "".join(f"<li>{b}</li>" for b in butir) + "</ul></div>"
+    return '<div class="callout"><b>Temuan utama</b><ul style="margin:6px 0 0;padding-left:18px">' + "".join(f"<li>{b}</li>" for b in butir) + "</ul></div>"
 
 CSS = '''
 .gradio-container{max-width:1280px !important;margin:auto !important;background:#F3F6FA !important}
@@ -915,6 +915,8 @@ button.primary{background:linear-gradient(90deg,#2563EB,#7C3AED) !important;bord
 .callout{background:#FFFBEB;border-left:6px solid #F59E0B;border-radius:12px;padding:14px 18px;color:#0B1F3A;font-size:14px;line-height:1.6;margin-top:6px}
 .uji{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
 .uji th,.uji td{text-align:left;padding:6px 8px;border:none !important;border-bottom:1px solid #FDE68A !important;vertical-align:top;color:#0B1F3A}
+.legenda{font-size:13px;color:#0B1F3A;padding:0 4px}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 14px;vertical-align:-1px}
 .foot{text-align:center;color:#64748B;font-size:12.5px;padding:14px 0 4px}
 @media (max-width:760px){.kpis,.kpis4{grid-template-columns:repeat(2,1fr)}.kpis3{grid-template-columns:1fr}.hasil .dua{grid-template-columns:1fr}}
 '''
@@ -931,7 +933,7 @@ TEMA = gr.themes.Soft(
 
 HERO = f'''
 <div class="hero">
-  <h1>🏦 Dashboard Keuangan Kampanye Deposito</h1>
+  <h1>Dashboard Keuangan Kampanye Deposito</h1>
   <p>Pantau pendapatan, biaya, laba, dan arus kas kampanye deposito berjangka, lalu gunakan model prediksi
   untuk menentukan nasabah mana yang layak dihubungi agar anggaran tidak terbuang.</p>
   {kartu_kpi()}
@@ -948,7 +950,7 @@ with gr.Blocks(title="Dashboard Keuangan Kampanye Deposito") as demo:
 
     with gr.Tabs():
         # ---------------- Tab 1: analisis keuangan ----------------
-        with gr.Tab("💰 Analisis Keuangan"):
+        with gr.Tab("Analisis Keuangan"):
             with gr.Column(elem_classes="panel"):
                 gr.Markdown(f"Hasil dihitung pada {angka(N_UJI)} nasabah data uji yang tidak dipakai melatih model. "
                             "**Biaya, nominal, margin, dan tenor adalah asumsi**, silakan sesuaikan.")
@@ -984,7 +986,7 @@ with gr.Blocks(title="Dashboard Keuangan Kampanye Deposito") as demo:
                   show_progress="hidden", trigger_mode="always_last")
 
         # ---------------- Tab 2: ringkasan data ----------------
-        with gr.Tab("📊 Ringkasan Data"):
+        with gr.Tab("Ringkasan Data"):
             with gr.Row():
                 panel_plot(fig_komposisi())
                 panel_plot(fig_poutcome())
@@ -1004,10 +1006,10 @@ with gr.Blocks(title="Dashboard Keuangan Kampanye Deposito") as demo:
                     gr.Dataframe(_q, interactive=False, show_label=False)
 
         # ---------------- Tab 3: prediksi satu nasabah ----------------
-        with gr.Tab("🎯 Prediksi Nasabah"):
+        with gr.Tab("Prediksi Nasabah"):
             with gr.Row():
-                b_kuat = gr.Button("🌟 Isi contoh prospek kuat", size="sm")
-                b_lemah = gr.Button("🧊 Isi contoh prospek lemah", size="sm")
+                b_kuat = gr.Button("Isi contoh prospek kuat", size="sm")
+                b_lemah = gr.Button("Isi contoh prospek lemah", size="sm")
             with gr.Row(equal_height=False):
                 with gr.Column(scale=5, elem_classes="panel"):
                     gr.HTML('<div class="sec">Model</div>')
@@ -1039,7 +1041,7 @@ with gr.Blocks(title="Dashboard Keuangan Kampanye Deposito") as demo:
                         pdays = gr.Number(value=-1, precision=0, label="Hari sejak kontak terakhir", info="-1 = belum pernah")
                         previous = gr.Number(value=0, precision=0, label="Jumlah kontak sebelumnya", info="0 = belum pernah")
                     poutcome = gr.Dropdown(POUT_CH, value="unknown", label="Hasil kampanye sebelumnya")
-                    tombol = gr.Button("🔍 Prediksi prospek", variant="primary", size="lg")
+                    tombol = gr.Button("Prediksi prospek", variant="primary", size="lg")
 
                 with gr.Column(scale=6):
                     hasil_html = gr.HTML(KOSONG)
@@ -1056,7 +1058,7 @@ with gr.Blocks(title="Dashboard Keuangan Kampanye Deposito") as demo:
             b_lemah.click(lambda: CONTOH_LEMAH, outputs=semua_input)
 
         # ---------------- Tab 4: perbandingan model ----------------
-        with gr.Tab("⚖️ Perbandingan Model"):
+        with gr.Tab("Perbandingan Model"):
             with gr.Column(elem_classes="panel"):
                 ambang = gr.Slider(0.05, 0.60, value=0.20, step=0.05,
                                    label="Ambang keputusan (nasabah dianggap prospek jika peluang ≥ ambang)")
@@ -1074,7 +1076,7 @@ with gr.Blocks(title="Dashboard Keuangan Kampanye Deposito") as demo:
                   [ket_ambang, tabel_out, plot_metrik, plot_cm], show_progress="hidden")
 
         # ---------------- Tab 5: faktor penentu ----------------
-        with gr.Tab("🧭 Faktor dan Korelasi"):
+        with gr.Tab("Faktor dan Korelasi"):
             gr.Markdown("**Importance** menunjukkan seberapa besar peran faktor di dalam model. **Koefisien korelasi** menunjukkan "
                         "kuat dan arah hubungan langsung tiap faktor dengan keputusan berlangganan. "
                         "Keduanya menunjukkan hubungan, bukan sebab-akibat.")
@@ -1082,7 +1084,8 @@ with gr.Blocks(title="Dashboard Keuangan Kampanye Deposito") as demo:
                 panel_plot(fig_importance())
                 with gr.Column(elem_classes="panel"):
                     gr.Plot(fig_korelasi_target(), show_label=False)
-                    gr.Markdown("🟩 positif &nbsp; 🟥 negatif &nbsp; 🟦 kategori (Cramér's V, 0 sampai 1, tanpa arah)")
+                    gr.HTML('<div class="legenda"><i style="background:#10B981"></i>positif<i style="background:#F87171"></i>negatif'
+                            '<i style="background:#4F46E5"></i>kategori (Cramér&#39;s V, 0 sampai 1, tanpa arah)</div>')
             gr.HTML(kartu_temuan_korelasi())
             gr.Dataframe(tabel_korelasi(), interactive=False, label="Koefisien korelasi 12 faktor dengan deposito", wrap=True,
                          max_height=700, column_widths=["18%", "10%", "10%", "10%", "12%", "9%", "21%", "10%"])
@@ -1093,7 +1096,7 @@ with gr.Blocks(title="Dashboard Keuangan Kampanye Deposito") as demo:
             panel_plot(fig_koefisien())
 
         # ---------------- Tab 6: CSV ----------------
-        with gr.Tab("📁 Prediksi Banyak (CSV)"):
+        with gr.Tab("Prediksi Banyak (CSV)"):
             with gr.Column(elem_classes="panel"):
                 gr.Markdown("Upload CSV berisi kolom: `" + "`, `".join(RAW_COLS) + "`. "
                             "Hasil diurutkan dari prospek terbaik dan bisa diunduh. "
@@ -1105,7 +1108,7 @@ with gr.Blocks(title="Dashboard Keuangan Kampanye Deposito") as demo:
                 with gr.Row():
                     model_batch = gr.Dropdown(list(MODELS.keys()), value=MODEL_TERBAIK, label="Model")
                     ambang_batch = gr.Slider(0.05, 0.60, value=0.20, step=0.05, label="Ambang keputusan")
-                tombol_batch = gr.Button("🚀 Prediksi semua nasabah", variant="primary")
+                tombol_batch = gr.Button("Prediksi semua nasabah", variant="primary")
             with gr.Column(visible=False) as hasil_batch:
                 ringkas_out = gr.HTML()
                 tabel_batch = gr.Dataframe(label="Hasil prediksi (500 baris teratas)", interactive=False)

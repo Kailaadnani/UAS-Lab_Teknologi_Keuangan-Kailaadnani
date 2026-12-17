@@ -1,6 +1,5 @@
 ---
 title: Dashboard Keuangan Kampanye Deposito
-emoji: 🏦
 colorFrom: blue
 colorTo: green
 sdk: gradio

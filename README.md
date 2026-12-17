@@ -1,13 +1,3 @@
----
-title: Dashboard Keuangan Kampanye Deposito
-colorFrom: blue
-colorTo: green
-sdk: gradio
-sdk_version: 6.33.0
-app_file: app.py
-pinned: false
----
-
 # Dashboard Keuangan Kampanye Deposito Berjangka
 
 Proyek UAS Lab Teknologi Keuangan, Universitas Diponegoro. Dashboard Gradio untuk memantau pendapatan, biaya, laba, ROI, dan arus kas kampanye telemarketing deposito, serta memilih nasabah yang layak dihubungi dengan model prediksi.
